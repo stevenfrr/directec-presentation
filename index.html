@@ -3,59 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Découvrez Direct’EC : comprendre le fonctionnement, les fonctionnalités, la compatibilité Android, les performances, la batterie et les limites.">
+<meta name="description" content="Découvrez Direct’EC : fonctionnement, fonctionnalités, compatibilité Android, conseils de réglage et réponses aux questions fréquentes.">
 <meta name="theme-color" content="#090b0e">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Direct’EC — Jouer PC sur Android, autrement">
+<meta property="og:description" content="Découvrez Direct’EC, ses fonctionnalités, sa compatibilité Android et ses limites.">
+<meta name="twitter:card" content="summary">
 <title>Direct’EC — Jouer PC sur Android, autrement</title>
 <style>
 :root{--bg:#080a0d;--panel:#11161c;--panel2:#151c23;--ink:#f4f6f8;--muted:#a9b3bf;--orange:#ff8128;--amber:#ffc078;--line:rgba(255,151,72,.2);--green:#76d6a0;--radius:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{scrollbar-color:#ff8128 #090b0e}::selection{background:#ff8128;color:#1b0c04}
 body{margin:0;color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 82% 5%,#a8441828,transparent 30%),radial-gradient(ellipse at 8% 50%,#ff812810,transparent 32%),linear-gradient(135deg,#080a0d,#0c1015 55%,#100c09);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(#000,transparent 85%)}
+body:before{content:"";position:fixed;inset:-52px;pointer-events:none;z-index:-1;opacity:.13;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(#000,transparent 85%);animation:grid-drift 28s linear infinite}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 50% 20%,#ff81280b,transparent 36%);animation:ambient-pulse 8s ease-in-out infinite alternate}
+@keyframes grid-drift{to{transform:translate3d(52px,52px,0)}}
+@keyframes ambient-pulse{from{opacity:.35}to{opacity:1}}
+@keyframes device-float{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(2deg) translateY(-12px)}}
+@keyframes badge-pulse{0%,100%{box-shadow:0 0 0 0 #ff9b3d00}50%{box-shadow:0 0 0 7px #ff9b3d0c}}
+@keyframes float-card{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 38px));margin:auto}
-header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #fff1;position:relative}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #fff1;position:sticky;top:0;z-index:20;background:#090b0eeF;backdrop-filter:blur(16px)}
 .brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:850;letter-spacing:-.04em}
-.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#1b0c04;font-weight:950;background:linear-gradient(145deg,#ffd29b,#ff7418);box-shadow:0 0 28px #ff78184d}
-.nav{display:flex;gap:22px;color:#b1bac5;font-size:13px;font-weight:650}.nav a:hover,footer a:hover{color:var(--amber)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border-radius:12px;font-size:13px;font-weight:750;border:1px solid #ff9a4c55;background:#171b20;color:var(--ink);transition:.2s}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#1b0c04;font-weight:950;background:linear-gradient(145deg,#ffd29b,#ff7418);box-shadow:0 0 28px #ff78184d;transition:transform .35s ease,box-shadow .35s ease}.brand:hover .logo{transform:rotate(-9deg) scale(1.08);box-shadow:0 0 36px #ff781880}
+.nav{display:flex;gap:22px;color:#b1bac5;font-size:13px;font-weight:650}.menu-toggle{display:none}.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ff7418,#ffc078);z-index:50;box-shadow:0 0 12px #ff8128}.nav a:hover,footer a:hover{color:var(--amber)}.nav a[aria-current="location"]{color:var(--amber);position:relative}.nav a[aria-current="location"]:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--orange);border-radius:2px}.btn:focus-visible,.menu-toggle:focus-visible,.backtop:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border-radius:12px;font-size:13px;font-weight:750;border:1px solid #ff9a4c55;background:#171b20;color:var(--ink);transition:.2s}
 .btn.primary{background:linear-gradient(115deg,#ff7418,#ffb15e);border:0;color:#1b0c04;box-shadow:0 8px 26px #ff781833}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #ff78182c}
+.btn:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent 25%,#ffffff38 48%,transparent 70%);transition:transform .65s ease}.btn:hover:before{transform:translateX(120%)}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #ff78182c}.btn:active{transform:translateY(0) scale(.98)}
 .hero{padding:82px 0 62px;display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
 .eyebrow,.kicker{color:#ffbd82;font-size:11px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #ff9a4c55;border-radius:8px;background:#ff8a2412}
-.dot{width:7px;height:7px;border-radius:50%;background:#ff9b3d;box-shadow:0 0 13px #ff9b3d}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff9b3d;box-shadow:0 0 13px #ff9b3d;animation:badge-pulse 2.4s ease-in-out infinite}
 h1{font-size:clamp(43px,6vw,72px);line-height:1;letter-spacing:-.07em;margin:23px 0 20px}
 .gradient{background:linear-gradient(100deg,#fff0d9,#ffb36b 48%,#ff7418);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:17px;color:#b5bfca;max-width:610px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}.fine{font-size:11px;color:#84909c;margin-top:16px}
 .visual{min-height:380px;display:grid;place-items:center;position:relative;isolation:isolate}
 .visual:before{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,#ff741832,transparent 68%);filter:blur(20px);z-index:-1}
-.device{width:238px;min-height:355px;border:1px solid #ffb36b66;border-radius:28px;background:linear-gradient(150deg,#241a14,#0b1015 75%);box-shadow:0 30px 90px #000b,0 0 45px #ff741726;padding:22px 17px;transform:rotate(4deg)}
+.device{width:238px;min-height:355px;border:1px solid #ffb36b66;border-radius:28px;background:linear-gradient(150deg,#241a14,#0b1015 75%);box-shadow:0 30px 90px #000b,0 0 45px #ff741726;padding:22px 17px;transform:rotate(4deg);animation:device-float 6s ease-in-out infinite;will-change:transform}
 .device small{color:#ffb36b;letter-spacing:.14em;font-size:9px}.device h3{font-size:24px;margin:4px 0 17px}
 .mockgame{height:100px;border-radius:13px;padding:13px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(135deg,#a84b1c,#26130c);border:1px solid #ffb36b44;font-weight:800}
 .mockgame span{font-size:9px;color:#ffd2ae;letter-spacing:.12em}.mockrow{display:flex;gap:8px;margin-top:12px}.mockstat{flex:1;background:#ffffff0b;border:1px solid #ffffff18;border-radius:9px;padding:9px}.mockstat b{display:block;font-size:13px}.mockstat small{font-size:8px;color:#9da8b4}
-.float{position:absolute;background:#11171ddf;border:1px solid #ffb36b44;border-radius:12px;padding:11px 14px;font-size:11px;color:#cbd2da;box-shadow:0 12px 30px #0008;backdrop-filter:blur(12px)}.float b{display:block;color:white;font-size:14px}.float.one{right:0;top:48px}.float.two{left:0;bottom:40px}
+.float{position:absolute;background:#11171ddf;border:1px solid #ffb36b44;border-radius:12px;padding:11px 14px;font-size:11px;color:#cbd2da;box-shadow:0 12px 30px #0008;backdrop-filter:blur(12px)}.float b{display:block;color:white;font-size:14px}.float.one{right:0;top:48px;animation:float-card 5s ease-in-out infinite}.float.two{left:0;bottom:40px;animation:float-card 5.8s ease-in-out -1.5s infinite}
 section{padding:67px 0}.sectionhead{text-align:center;max-width:730px;margin:0 auto 35px}.sectionhead h2{font-size:clamp(29px,4vw,43px);line-height:1.12;letter-spacing:-.055em;margin:10px 0}.sectionhead p{color:var(--muted);margin:0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:linear-gradient(145deg,#171d23e8,#0f1419e8);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:inset 0 1px #ffffff0a,0 16px 42px #0003}
-.card{min-height:205px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;top:0;left:22px;width:45px;height:2px;background:linear-gradient(90deg,var(--orange),transparent);box-shadow:0 0 12px var(--orange)}
+.card{min-height:205px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease}.card:hover{transform:translateY(-7px);border-color:#ff9a4c88;box-shadow:inset 0 1px #ffffff12,0 22px 48px #0006,0 0 25px #ff81280c}.card:hover .ico{transform:rotate(-7deg) scale(1.08);background:#ff8a2430}.ico{transition:transform .35s ease,background .35s ease}.card:before{content:"";position:absolute;top:0;left:22px;width:45px;height:2px;background:linear-gradient(90deg,var(--orange),transparent);box-shadow:0 0 12px var(--orange)}
 .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#ff8a2420;border:1px solid #ff9a3d33;color:#ffb36b;font-size:20px;margin-bottom:17px}
 h3{margin:0 0 8px;font-size:16px}.card p,.panel p{color:#aeb8c3;font-size:13px;margin:0}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}.panel h3{font-size:18px}.steps{display:grid;gap:13px}.step{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid #fff1}.step:last-child{border:0}.num{flex:0 0 31px;height:31px;border-radius:9px;background:#ff8a2420;border:1px solid #ff9a3d44;color:#ffbd82;display:grid;place-items:center;font-weight:850}
 .callout{border:1px solid #d5a94a55;background:#d5a94a0d;border-radius:13px;padding:17px;color:#e8d7ac;font-size:13px;margin-top:17px}
 .info{border:1px solid #76d6a044;background:#76d6a00c;border-radius:13px;padding:17px;color:#c7e9d4;font-size:13px;margin-top:17px}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;background:#11161c}.table{width:100%;border-collapse:collapse;min-width:560px}.table th,.table td{text-align:left;padding:15px 17px;border-bottom:1px solid #fff1;font-size:13px}.table th{color:#ffbd82;background:#ffffff05}.table td{color:#b9c2cc}.table tr:last-child td{border:0}
-.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq details{background:#141a20;border:1px solid #ffffff17;border-radius:13px;padding:16px 18px}.faq summary{font-weight:750;cursor:pointer;font-size:14px}.faq details p{color:#aeb8c3;font-size:13px;margin:12px 0 0}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq details{background:#141a20;border:1px solid #ffffff17;border-radius:13px;padding:16px 18px}.faq summary{font-weight:750;cursor:pointer;font-size:14px}.faq details p{color:#aeb8c3;font-size:13px;margin:12px 0 0}.faq details[hidden]{display:none}.faq-empty{display:none;grid-column:1/-1;text-align:center;padding:24px;border:1px dashed #ff9a4c55;border-radius:13px;color:#aeb8c3}.faq-empty.show{display:block}.faq details{transition:border-color .25s ease,background .25s ease,transform .25s ease}.faq details:hover{transform:translateY(-2px);border-color:#ff9a4c55}.faq details[open]{border-color:#ff9a4c66;background:linear-gradient(145deg,#1b2026,#12171c)}.faq summary::marker{color:var(--orange)}
 .cta{padding:45px 28px;text-align:center;border-radius:22px;border:1px solid #ff9a3d55;background:radial-gradient(circle at 90% 10%,#a94b1c55,transparent 38%),linear-gradient(120deg,#1d1f22,#1c110b);box-shadow:0 20px 60px #0007}.cta h2{margin:0 0 10px;font-size:34px}.cta p{max-width:620px;margin:0 auto 22px;color:#c0b7ae}
-footer{border-top:1px solid #ffffff12;padding:27px 0;color:#87919c;font-size:11px}.footrow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footlinks{display:flex;gap:17px}
-@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.visual{min-height:370px}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.nav{display:none}}
-@media(max-width:540px){.wrap{width:calc(100% - 28px)}.hero{padding:45px 0 30px}.lead{font-size:15px}.visual{transform:scale(.9);margin:-12px -20px}.grid,.faq{grid-template-columns:1fr}.card{min-height:auto}section{padding:52px 0}.cta{padding:34px 18px}.cta h2{font-size:28px}}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:15;width:44px;height:44px;border-radius:13px;border:1px solid #ff9a4c66;background:#171b20;color:#ffc078;font-size:20px;cursor:pointer;box-shadow:0 8px 25px #0008;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}.backtop.visible{opacity:1;pointer-events:auto;transform:none}.reveal{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.25,1);transition-delay:var(--reveal-delay,0ms)}.reveal.show{opacity:1;transform:none}footer{border-top:1px solid #ffffff12;padding:27px 0;color:#87919c;font-size:11px}.footrow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footlinks{display:flex;gap:17px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.visual{min-height:370px}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.nav{display:none;position:absolute;top:68px;left:0;right:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#11161c;box-shadow:0 15px 40px #000b;flex-direction:column;gap:14px}.nav.open{display:flex}.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;border:1px solid #ffffff22;background:#171b20;color:var(--ink);font-size:20px;cursor:pointer}.header-actions{display:flex;gap:8px;align-items:center}.header-actions>.btn{padding:10px 12px}}
+@media(max-width:540px){.wrap{width:calc(100% - 28px)}.brand{font-size:17px}.header-actions>.btn{font-size:11px;padding:9px 10px}.hero{padding:45px 0 30px}.lead{font-size:15px}.visual{transform:scale(.9);margin:-12px -20px}.grid,.faq{grid-template-columns:1fr}.card{min-height:auto}section{padding:52px 0}.cta{padding:34px 18px}.cta h2{font-size:28px}}
+@media print{body{background:#fff;color:#111}header,.progress,.backtop,.actions,.faq-tools,footer{display:none!important}.wrap{width:100%}.hero,section{padding:24px 0}.panel,.card,.faq details,.tablewrap{break-inside:avoid;background:#fff;color:#111;border:1px solid #bbb;box-shadow:none}.lead,.card p,.panel p,.faq details p,.table td{color:#333}.gradient{-webkit-text-fill-color:#9b4b12}a{text-decoration:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+:focus-visible{outline:2px solid #ffc078;outline-offset:3px}
+
+
+
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="wrap">
   <a class="brand" href="#accueil"><span class="logo">D</span> Direct’EC</a>
-  <nav class="nav" aria-label="Navigation principale">
-    <a href="#fonctionnement">Fonctionnement</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#compatibilite">Compatibilité</a><a href="#faq">FAQ</a>
+  <nav class="nav" id="mainnav" aria-label="Navigation principale">
+    <a href="#fonctionnement">Fonctionnement</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#compatibilite">Compatibilité</a><a href="#batterie">Batterie</a><a href="#faq">FAQ</a>
   </nav>
-  <a class="btn primary" href="https://github.com/DirectEC-KCDQ/DirectEC/releases/tag/v3.1.3" target="_blank" rel="noopener">Télécharger ↗</a>
+  <div class="header-actions"><button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainnav">☰</button><a class="btn primary" href="https://github.com/DirectEC-KCDQ/DirectEC/releases/tag/v3.1.3" target="_blank" rel="noopener">Télécharger ↗</a></div>
 </header>
 <main>
 <section class="hero wrap" id="accueil">
@@ -135,6 +154,8 @@ footer{border-top:1px solid #ffffff12;padding:27px 0;color:#87919c;font-size:11p
  </div>
 </section>
 
+
+
 <section id="batterie">
  <div class="wrap">
   <div class="sectionhead"><span class="kicker">Autonomie et température</span><h2>Et la batterie, est-ce que ça va la vider ?</h2><p>La réponse honnête : jouer à un jeu PC sur mobile peut solliciter davantage le téléphone qu’un jeu Android léger.</p></div>
@@ -153,7 +174,8 @@ footer{border-top:1px solid #ffffff12;padding:27px 0;color:#87919c;font-size:11p
 <section id="faq">
  <div class="wrap">
   <div class="sectionhead"><span class="kicker">Questions fréquentes</span><h2>Les réponses aux questions qu’on se pose</h2><p>Direct’EC expliqué simplement, sans promettre des performances impossibles.</p></div>
-  <div class="faq">
+  <div class="faq-tools"><label for="faqSearch" class="kicker">Trouver une réponse</label><input id="faqSearch" type="search" placeholder="Ex. : root, chauffe, jeu…" autocomplete="off" style="display:block;width:100%;max-width:520px;margin:10px auto 18px;padding:13px 15px;border-radius:12px;border:1px solid #ffffff24;background:#11161c;color:#f4f6f8;font:inherit"></div>
+  <div class="faq" id="faqList">
    <details><summary>Est-ce que Direct’EC fonctionne sur tous les téléphones ?</summary><p>Non. Il faut un appareil Android compatible ARM64, avec une version Android adaptée. Même si l’application s’installe, les performances et la compatibilité des jeux varient selon le matériel et les pilotes.</p></details>
    <details><summary>Est-ce que j’ai besoin de root ?</summary><p>Non, Direct’EC est présenté comme une application utilisable sans root.</p></details>
    <details><summary>Est-ce que tous les jeux Windows fonctionnent ?</summary><p>Non. Certains jeux peuvent fonctionner, d’autres être lents, présenter des bugs ou ne pas démarrer. La compatibilité doit être vérifiée jeu par jeu.</p></details>
@@ -163,6 +185,7 @@ footer{border-top:1px solid #ffffff12;padding:27px 0;color:#87919c;font-size:11p
    <details><summary>Opti’FrameGen garantit-il plus de FPS ?</summary><p>Non. La génération d’images peut améliorer la sensation de fluidité dans certains cas, mais le résultat dépend du jeu et du matériel. Elle ne remplace pas une puissance GPU suffisante.</p></details>
    <details><summary>Que faire si un jeu ne démarre pas ?</summary><p>Vérifiez les composants et le profil utilisés, puis consultez les journaux avec Direct’Doctor. Un échec peut venir du jeu, des pilotes ou d’une incompatibilité.</p></details>
   </div>
+  <p class="faq-empty" id="faqEmpty" role="status">Aucun résultat. Essaie un autre mot-clé.</p>
  </div>
 </section>
 
@@ -170,6 +193,64 @@ footer{border-top:1px solid #ffffff12;padding:27px 0;color:#87919c;font-size:11p
  <div class="wrap"><div class="cta"><span class="kicker">Direct’EC 3.1.3</span><h2>Envie de découvrir le projet ?</h2><p>Consultez les versions, les notes de publication, les sources et les informations techniques sur le dépôt officiel.</p><a class="btn primary" href="https://github.com/DirectEC-KCDQ/DirectEC/releases/tag/v3.1.3" target="_blank" rel="noopener">Voir la version 3.1.3 ↗</a></div></div>
 </section>
 </main>
+<button class="backtop" id="backtop" aria-label="Retour en haut">↑</button>
 <footer><div class="wrap footrow"><div>© 2026 Direct’EC — Site de présentation indépendant.</div><div class="footlinks"><a href="https://github.com/DirectEC-KCDQ/DirectEC" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/DirectEC-KCDQ/DirectEC/releases" target="_blank" rel="noopener">Versions</a><a href="https://github.com/DirectEC-KCDQ/DirectEC/blob/main/README.md" target="_blank" rel="noopener">Documentation</a></div></div></footer>
+<script>
+(() => {
+  const menu = document.getElementById('mainnav');
+  const toggle = document.getElementById('menuToggle');
+  const progress = document.getElementById('progress');
+  const backtop = document.getElementById('backtop');
+  const closeMenu = () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Ouvrir le menu'); };
+  toggle.addEventListener('click', () => {
+    const opened = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(opened));
+    toggle.setAttribute('aria-label', opened ? 'Fermer le menu' : 'Ouvrir le menu');
+  });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+    backtop.classList.toggle('visible', window.scrollY > 500);
+  };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  backtop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+  const search = document.getElementById('faqSearch');
+  const questions = [...document.querySelectorAll('#faqList details')];
+  const faqEmpty = document.getElementById('faqEmpty');
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLocaleLowerCase('fr');
+    let visible = 0;
+    questions.forEach(item => {
+      item.hidden = !item.textContent.toLocaleLowerCase('fr').includes(q);
+      if (!item.hidden) visible++;
+    });
+    faqEmpty.classList.toggle('show', visible === 0);
+  });
+
+
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+  const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
+  const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.removeAttribute('aria-current'));
+          const active = navLinks.find(link => link.getAttribute('href') === '#' + entry.target.id);
+          if (active) active.setAttribute('aria-current', 'location');
+        }
+      });
+    }, {rootMargin:'-25% 0px -65% 0px'});
+    sections.forEach(section => activeObserver.observe(section));
+  }
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('show'); observer.unobserve(entry.target); }
+    }), {threshold:0.08});
+    document.querySelectorAll('section .sectionhead, section .panel, section .card, section .tablewrap, section .faq details, .cta').forEach((el,index) => {el.style.setProperty('--reveal-delay', (index % 4) * 85 + 'ms');el.classList.add('reveal');observer.observe(el);});
+  }
+})();
+</script>
 </body>
 </html>
