@@ -19,9 +19,9 @@ body:before{content:"";position:fixed;inset:-52px;pointer-events:none;z-index:-1
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 50% 20%,#ff81280b,transparent 36%);animation:ambient-pulse 8s ease-in-out infinite alternate}
 @keyframes grid-drift{to{transform:translate3d(52px,52px,0)}}
 @keyframes ambient-pulse{from{opacity:.35}to{opacity:1}}
-@keyframes device-float{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(2deg) translateY(-12px)}}
+@keyframes device-float{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(1deg) translateY(-20px)}}
 @keyframes badge-pulse{0%,100%{box-shadow:0 0 0 0 #ff9b3d00}50%{box-shadow:0 0 0 7px #ff9b3d0c}}
-@keyframes float-card{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes float-card{0%,100%{translate:0 0}50%{translate:0 -15px}}
 @keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 38px));margin:auto}
 header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #fff1;position:sticky;top:0;z-index:20;background:#090b0eeF;backdrop-filter:blur(16px)}
@@ -60,7 +60,7 @@ h3{margin:0 0 8px;font-size:16px}.card p,.panel p{color:#aeb8c3;font-size:13px;m
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.visual{min-height:370px}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.nav{display:none;position:absolute;top:68px;left:0;right:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#11161c;box-shadow:0 15px 40px #000b;flex-direction:column;gap:14px}.nav.open{display:flex}.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;border:1px solid #ffffff22;background:#171b20;color:var(--ink);font-size:20px;cursor:pointer}.header-actions{display:flex;gap:8px;align-items:center}.header-actions>.btn{padding:10px 12px}}
 @media(max-width:540px){.wrap{width:calc(100% - 28px)}.brand{font-size:17px}.header-actions>.btn{font-size:11px;padding:9px 10px}.hero{padding:45px 0 30px}.lead{font-size:15px}.visual{transform:scale(.9);margin:-12px -20px}.grid,.faq{grid-template-columns:1fr}.card{min-height:auto}section{padding:52px 0}.cta{padding:34px 18px}.cta h2{font-size:28px}}
 @media print{body{background:#fff;color:#111}header,.progress,.backtop,.actions,.faq-tools,footer{display:none!important}.wrap{width:100%}.hero,section{padding:24px 0}.panel,.card,.faq details,.tablewrap{break-inside:avoid;background:#fff;color:#111;border:1px solid #bbb;box-shadow:none}.lead,.card p,.panel p,.faq details p,.table td{color:#333}.gradient{-webkit-text-fill-color:#9b4b12}a{text-decoration:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none!important}}
 :focus-visible{outline:2px solid #ffc078;outline-offset:3px}
 
 
