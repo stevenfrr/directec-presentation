@@ -19,7 +19,7 @@ body:before{content:"";position:fixed;inset:-52px;pointer-events:none;z-index:-1
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 50% 20%,#ff81280b,transparent 36%);animation:ambient-pulse 8s ease-in-out infinite alternate}
 @keyframes grid-drift{to{transform:translate3d(52px,52px,0)}}
 @keyframes ambient-pulse{from{opacity:.35}to{opacity:1}}
-@keyframes device-float{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(2deg) translateY(-12px)}}
+@keyframes device-float{0%,100%{transform:rotate(3deg) translate3d(0,0,0)}50%{transform:rotate(3deg) translate3d(0,-4px,0)}}
 @keyframes badge-pulse{0%,100%{box-shadow:0 0 0 0 #ff9b3d00}50%{box-shadow:0 0 0 7px #ff9b3d0c}}
 @keyframes float-card{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
@@ -40,7 +40,7 @@ h1{font-size:clamp(43px,6vw,72px);line-height:1;letter-spacing:-.07em;margin:23p
 .lead{font-size:17px;color:#b5bfca;max-width:610px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}.fine{font-size:11px;color:#84909c;margin-top:16px}
 .visual{min-height:380px;display:grid;place-items:center;position:relative;isolation:isolate}
 .visual:before{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,#ff741832,transparent 68%);filter:blur(20px);z-index:-1}
-.device{width:238px;min-height:355px;border:1px solid #ffb36b66;border-radius:28px;background:linear-gradient(150deg,#241a14,#0b1015 75%);box-shadow:0 30px 90px #000b,0 0 45px #ff741726;padding:22px 17px;transform:rotate(4deg);animation:device-float 6s ease-in-out infinite;will-change:transform}
+.device{width:238px;min-height:355px;border:1px solid #ffb36b66;border-radius:28px;background:linear-gradient(150deg,#241a14,#0b1015 75%);box-shadow:0 30px 90px #000b,0 0 45px #ff741726;padding:22px 17px;transform:rotate(4deg);animation:device-float 9s ease-in-out infinite;will-change:transform;backface-visibility:hidden}
 .device small{color:#ffb36b;letter-spacing:.14em;font-size:9px}.device h3{font-size:24px;margin:4px 0 17px}
 .mockgame{height:100px;border-radius:13px;padding:13px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(135deg,#a84b1c,#26130c);border:1px solid #ffb36b44;font-weight:800}
 .mockgame span{font-size:9px;color:#ffd2ae;letter-spacing:.12em}.mockrow{display:flex;gap:8px;margin-top:12px}.mockstat{flex:1;background:#ffffff0b;border:1px solid #ffffff18;border-radius:9px;padding:9px}.mockstat b{display:block;font-size:13px}.mockstat small{font-size:8px;color:#9da8b4}
@@ -80,6 +80,57 @@ h3{margin:0 0 8px;font-size:16px}.card p,.panel p{color:#aeb8c3;font-size:13px;m
 @media(max-width:850px){.header-actions{gap:7px}.header-actions .header-download{padding:9px 10px;font-size:11px}.lang-trigger{padding:9px 9px;gap:6px}}
 @media(max-width:390px){.header-actions{gap:5px}.header-actions .header-download{padding:8px 8px;font-size:10px}.lang-trigger{padding:8px 7px;font-size:10px}}
 
+
+/* Windows-on-Android benchmark hub */
+.bench-intro{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.bench-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #76d6a044;border-radius:999px;background:#76d6a00c;color:#bfe8d0;font-size:11px;font-weight:800;letter-spacing:.04em}
+.bench-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.bench-form{display:grid;gap:11px}.bench-form label{display:grid;gap:5px;color:#c5ced8;font-size:12px;font-weight:700}
+.bench-form input,.bench-form select,.bench-search{width:100%;min-width:0;padding:11px 12px;border:1px solid #ffffff22;border-radius:10px;background:#0d1217;color:#f4f6f8;font:inherit;font-size:13px}
+.bench-form input:focus,.bench-form select:focus,.bench-search:focus{outline:2px solid #ffb36b;outline-offset:2px}
+.bench-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bench-form .btn{width:100%;cursor:pointer}
+.bench-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.bench-toolbar .bench-search{flex:1 1 190px}
+.bench-table{width:100%;border-collapse:collapse;min-width:760px}.bench-table th,.bench-table td{padding:12px 13px;border-bottom:1px solid #ffffff12;text-align:left;font-size:12px;vertical-align:top}.bench-table th{color:#ffbd82;background:#ffffff05;white-space:nowrap}.bench-table td{color:#c3ccd5}.bench-table tr:last-child td{border-bottom:0}.bench-device{font-weight:800;color:#f4f6f8}.bench-sub{display:block;color:#8794a1;font-size:11px;margin-top:3px}.bench-fps{font-weight:900;color:#ffc078;font-size:15px}.bench-status{display:inline-block;padding:4px 7px;border-radius:7px;font-size:10px;font-weight:800;background:#ffffff0d;border:1px solid #ffffff1a}.bench-status.good{color:#8ce0ae;border-color:#76d6a044;background:#76d6a00d}.bench-status.partial{color:#ffd08c;border-color:#ffbf7044;background:#ffbf700d}.bench-status.bad{color:#ff9c9c;border-color:#ff777744;background:#ff77770d}.bench-empty{padding:28px;text-align:center;color:#98a4b0;border:1px dashed #ff9a4c44;border-radius:13px}.bench-delete{border:1px solid #ff777744;background:#ff77770d;color:#ffaaaa;border-radius:8px;padding:6px 8px;cursor:pointer;font:inherit;font-size:11px}.bench-foot{margin-top:12px;color:#84909c;font-size:11px;line-height:1.55}.bench-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:13px}.bench-stat{padding:12px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff06}.bench-stat b{display:block;font-size:20px;color:#ffc078}.bench-stat span{font-size:10px;color:#98a4b0}
+@media(max-width:850px){.bench-layout{grid-template-columns:1fr}.bench-table{min-width:700px}}
+@media(max-width:540px){.bench-form .form-row{grid-template-columns:1fr 1fr}.bench-stats{gap:7px}.bench-stat{padding:9px}.bench-stat b{font-size:17px}}
+
+
+/* Mobile-first benchmark layout */
+@media(max-width:600px){
+  #benchmarks{padding:38px 0 46px}
+  #benchmarks .wrap{width:calc(100% - 20px)}
+  #benchmarks .sectionhead{margin-bottom:22px;padding:0 4px}
+  #benchmarks .sectionhead h2{font-size:clamp(25px,7vw,34px)}
+  .bench-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .bench-layout>.panel{min-width:0;padding:15px 12px;border-radius:15px}
+  .bench-form{gap:12px}
+  .bench-form .form-row{grid-template-columns:minmax(0,1fr);gap:12px}
+  .bench-form label{min-width:0;font-size:12px}
+  .bench-form input,.bench-form select,.bench-search{min-height:44px;width:100%;font-size:16px;padding:10px 11px}
+  .bench-form .btn{min-height:46px;white-space:normal;line-height:1.35;padding:12px 10px}
+  .bench-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .bench-toolbar .bench-search{width:100%;min-width:0}
+  .bench-toolbar .btn{width:100%;min-height:43px}
+  .bench-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .bench-stat{min-width:0;padding:9px 7px;overflow:hidden}
+  .bench-stat b{font-size:18px}.bench-stat span{font-size:9px;letter-spacing:-.02em}
+  .tablewrap{overflow:visible;border:0;background:transparent}
+  .bench-table{display:block;width:100%;min-width:0;border-collapse:separate}
+  .bench-table thead{display:none}
+  .bench-table tbody{display:grid;gap:10px}
+  .bench-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#11161c}
+  .bench-table td{display:block;min-width:0;padding:9px 3px;border-bottom:1px solid #ffffff12;font-size:12px;overflow-wrap:anywhere}
+  .bench-table td:before{content:attr(data-label);display:block;margin-bottom:4px;color:#ffbd82;font-size:10px;font-weight:800}
+  .bench-table td:nth-child(1),.bench-table td:nth-child(2){grid-column:span 2}
+  .bench-table td:last-child{border-bottom:0;display:flex;align-items:center;justify-content:flex-end}
+  .bench-table td:last-child:before{margin-right:auto;margin-bottom:0}
+  .bench-delete{min-height:36px;padding:7px 12px}
+  .bench-empty{padding:22px 12px;font-size:13px}
+  .bench-foot{font-size:11px}
+}
+@media(max-width:360px){.bench-stats{grid-template-columns:1fr}.bench-stat span{font-size:10px}.bench-table tr{grid-template-columns:minmax(0,1fr)}.bench-table td:nth-child(1),.bench-table td:nth-child(2){grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -87,7 +138,7 @@ h3{margin:0 0 8px;font-size:16px}.card p,.panel p{color:#aeb8c3;font-size:13px;m
 <header class="wrap">
   <a class="brand" href="#accueil"><span class="logo">D</span> Direct’EC</a>
   <nav class="nav" id="mainnav" aria-label="Navigation principale">
-    <a href="#fonctionnement">Fonctionnement</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#compatibilite">Compatibilité</a><a href="#batterie">Batterie</a><a href="#faq">FAQ</a>
+    <a href="#fonctionnement">Fonctionnement</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#compatibilite">Compatibilité</a><a href="#benchmarks">Benchmarks</a><a href="#batterie">Batterie</a><a href="#faq">FAQ</a>
   </nav>
   <div class="header-actions">
     <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainnav">☰</button>
@@ -194,6 +245,37 @@ h3{margin:0 0 8px;font-size:16px}.card p,.panel p{color:#aeb8c3;font-size:13px;m
 
 
 
+
+<section id="benchmarks">
+ <div class="wrap">
+  <div class="sectionhead"><span class="kicker">Performances réelles · Android</span><h2>Benchmarks d’émulation Windows</h2><p>Compare les résultats de jeux Windows exécutés sur des appareils mobiles Android. Ici, seuls les rapports d’émulation Windows sont acceptés : aucune console rétro ni émulation Nintendo DS.</p></div>
+  <div class="bench-intro"><span class="fine" style="margin:0">Rapports communautaires · Résultats déclaratifs</span></div>
+  <div class="bench-layout">
+   <div class="panel">
+    <h3>Ajouter un rapport de benchmark</h3>
+    <p style="margin-bottom:15px">Renseigne les conditions du test pour que les résultats soient comparables.</p>
+    <form class="bench-form" id="benchForm">
+     <label>Appareil mobile<input name="device" required maxlength="70" placeholder="Ex. : Xiaomi 14" /></label>
+     <div class="form-row"><label>Processeur / SoC<input name="soc" required maxlength="70" placeholder="Ex. : Snapdragon 8 Gen 3" /></label><label>RAM (Go)<input name="ram" type="number" min="1" max="64" required placeholder="12" /></label></div>
+     <label>Jeu Windows testé<input name="game" required maxlength="80" placeholder="Ex. : GTA V" /></label>
+     <div class="form-row"><label>Couche / émulateur<select name="emulator" required><option value="">Choisir…</option><option>Winlator</option><option>GameHub</option><option>Mobox</option><option>Horizon Emu</option><option>Autre (Windows)</option></select></label><label>Version<input name="version" required maxlength="30" placeholder="Ex. : 10.1" /></label></div>
+     <div class="form-row"><label>FPS moyen<input name="avg" type="number" min="0" max="500" step="0.1" required placeholder="30" /></label><label>FPS minimum<input name="min" type="number" min="0" max="500" step="0.1" placeholder="18" /></label></div>
+     <div class="form-row"><label>Résolution<select name="resolution" required><option value="">Choisir…</option><option>640 × 360</option><option>800 × 450</option><option>960 × 540</option><option>1280 × 720</option><option>1920 × 1080</option><option>Autre</option></select></label><label>Réglages graphiques<select name="quality" required><option value="">Choisir…</option><option>Bas</option><option>Moyen</option><option>Élevé</option><option>Personnalisé</option></select></label></div>
+     <label>Stabilité du jeu<select name="status" required><option value="">Choisir…</option><option value="good">Jouable / stable</option><option value="partial">Jouable avec problèmes</option><option value="bad">Ne démarre pas / injouable</option></select></label>
+     <label>Notes du test (facultatif)<input name="notes" maxlength="180" placeholder="Température, pilote GPU, version Android…" /></label>
+     <button class="btn primary" type="submit">＋ Publier le rapport sur cet appareil</button>
+    </form>
+   </div>
+   <div class="panel">
+    <div class="bench-toolbar"><input class="bench-search" id="benchSearch" type="search" placeholder="Rechercher un appareil, un jeu, un SoC…"/><button class="btn" type="button" id="benchExport">Exporter JSON</button></div>
+    <div class="bench-stats"><div class="bench-stat"><b id="benchCount">0</b><span>RAPPORTS</span></div><div class="bench-stat"><b id="benchDevices">0</b><span>APPAREILS</span></div><div class="bench-stat"><b id="benchGames">0</b><span>JEUX WINDOWS</span></div></div>
+    <div class="tablewrap"><table class="bench-table"><thead><tr><th>Appareil / SoC</th><th>Jeu / couche</th><th>FPS moyen</th><th>Réglages</th><th>Résultat</th><th></th></tr></thead><tbody id="benchRows"></tbody></table><div class="bench-empty" id="benchEmpty">Aucun rapport pour le moment. Ajoute le premier test Windows sur Android.</div></div>
+    <p class="bench-foot">Les rapports sont enregistrés dans le navigateur de cet appareil (stockage local). Ils ne sont pas envoyés sur un serveur et ne sont pas visibles par les autres visiteurs. Les FPS dépendent du jeu, de la version de la couche Windows, des pilotes, de la température et des réglages. N’ajoute que des mesures réellement effectuées.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section id="batterie">
  <div class="wrap">
   <div class="sectionhead"><span class="kicker">Autonomie et température</span><h2>Et la batterie, est-ce que ça va la vider ?</h2><p>La réponse honnête : jouer à un jeu PC sur mobile peut solliciter davantage le téléphone qu’un jeu Android léger.</p></div>
@@ -270,6 +352,54 @@ h3{margin:0 0 8px;font-size:16px}.card p,.panel p{color:#aeb8c3;font-size:13px;m
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
   const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
   const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+
+  // Local Windows-on-Android benchmark reports. No retro-console emulation categories.
+  const benchForm = document.getElementById('benchForm');
+  const benchRows = document.getElementById('benchRows');
+  const benchEmpty = document.getElementById('benchEmpty');
+  const benchSearch = document.getElementById('benchSearch');
+  let benchmarkReports = [];
+  try { benchmarkReports = JSON.parse(localStorage.getItem('directec-windows-benchmarks') || '[]'); if (!Array.isArray(benchmarkReports)) benchmarkReports = []; } catch(e) { benchmarkReports = []; }
+  const benchSave = () => { try { localStorage.setItem('directec-windows-benchmarks', JSON.stringify(benchmarkReports)); } catch(e) { alert('Le stockage local est indisponible ou plein.'); } };
+  const benchText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const benchRender = () => {
+    if (!benchRows) return;
+    const q = (benchSearch?.value || '').trim().toLocaleLowerCase();
+    const filtered = benchmarkReports.filter(r => [r.device,r.soc,r.game,r.emulator,r.version,r.resolution,r.quality,r.notes].join(' ').toLocaleLowerCase().includes(q));
+    benchRows.innerHTML = '';
+    filtered.forEach(r => {
+      const tr = document.createElement('tr');
+      const statusText = r.status === 'good' ? 'Jouable / stable' : r.status === 'partial' ? 'Avec problèmes' : 'Injouable';
+      tr.innerHTML = `<td data-label="Appareil / SoC"><span class="bench-device">${benchText(r.device)}</span><span class="bench-sub">${benchText(r.soc)} · ${benchText(r.ram)} Go RAM</span></td><td data-label="Jeu / couche"><b>${benchText(r.game)}</b><span class="bench-sub">${benchText(r.emulator)} ${benchText(r.version)}</span></td><td data-label="FPS moyen"><span class="bench-fps">${benchText(r.avg)} FPS</span><span class="bench-sub">Min. ${benchText(r.min || '—')} FPS</span></td><td data-label="Réglages">${benchText(r.resolution)}<span class="bench-sub">${benchText(r.quality)}</span></td><td data-label="Résultat"><span class="bench-status ${benchText(r.status)}">${statusText}</span>${r.notes ? `<span class="bench-sub">${benchText(r.notes)}</span>` : ''}</td><td><button class="bench-delete" type="button" data-delete="${benchText(r.id)}" aria-label="Supprimer ce rapport">Supprimer</button></td>`;
+      benchRows.appendChild(tr);
+    });
+    if (benchEmpty) { benchEmpty.style.display = filtered.length ? 'none' : 'block'; benchEmpty.textContent = benchmarkReports.length ? 'Aucun rapport ne correspond à cette recherche.' : 'Aucun rapport pour le moment. Ajoute le premier test Windows sur Android.'; }
+    document.getElementById('benchCount').textContent = benchmarkReports.length;
+    document.getElementById('benchDevices').textContent = new Set(benchmarkReports.map(r=>r.device.toLowerCase())).size;
+    document.getElementById('benchGames').textContent = new Set(benchmarkReports.map(r=>r.game.toLowerCase())).size;
+  };
+  benchForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(benchForm);
+    const report = Object.fromEntries(data.entries());
+    report.id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+    report.createdAt = new Date().toISOString();
+    report.avg = Number(report.avg); report.min = report.min === '' ? '' : Number(report.min); report.ram = Number(report.ram);
+    if (report.min !== '' && report.min > report.avg) { alert('Le FPS minimum ne peut pas dépasser le FPS moyen.'); return; }
+    benchmarkReports.unshift(report); benchSave(); benchForm.reset(); benchRender();
+  });
+  benchRows?.addEventListener('click', event => {
+    const button = event.target.closest('[data-delete]'); if (!button) return;
+    benchmarkReports = benchmarkReports.filter(r => String(r.id) !== button.dataset.delete); benchSave(); benchRender();
+  });
+  benchSearch?.addEventListener('input', benchRender);
+  document.getElementById('benchExport')?.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({type:'DirectEC Windows-on-Android benchmarks', exportedAt:new Date().toISOString(), reports:benchmarkReports}, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'directec-windows-benchmarks.json'; a.click(); URL.revokeObjectURL(url);
+  });
+  benchRender();
+
   if ('IntersectionObserver' in window) {
     const activeObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -430,42 +560,191 @@ h3{margin:0 0 8px;font-size:16px}.card p,.panel p{color:#aeb8c3;font-size:13px;m
   'Pourquoi la consommation peut augmenter':'Waarom het verbruik kan stijgen','Comment mieux gérer sa session':'Je sessie beter beheren','Commencer avec des réglages modérés':'Begin met gematigde instellingen','Éviter la chaleur excessive':'Overmatige warmte vermijden','Surveiller l’autonomie':'Batterijverbruik volgen','Pas de promesse inventée :':'Geen loze beloftes:','GitHub':'GitHub','Versions':'Versies','Documentation':'Documentatie'
   }
   };
-  Object.keys(fullPage).forEach(code=>Object.assign(translations[code],fullPage[code]));
+  Object.keys(fullPage).forEach(code=>{translations[code]=translations[code]||{};Object.assign(translations[code],fullPage[code]);});
 
+  // Keep immutable French source strings so every language switch starts from the same text.
   const originalText = new WeakMap();
   const textNodes = [];
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) { const n=walker.currentNode; if(n.nodeValue.trim()) {originalText.set(n,n.nodeValue);textNodes.push(n);} }
-  const originalAttrs = [];
-  document.querySelectorAll('[placeholder], [title], [aria-label]').forEach(el=>{
-    originalAttrs.push({el,placeholder:el.getAttribute('placeholder'),title:el.getAttribute('title'),aria:el.getAttribute('aria-label')});
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const parent = node.parentElement;
+      if (!parent || parent.closest('script,style,noscript,svg')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
   });
-  const originalTitle=document.title;
-  const originalDescription=document.querySelector('meta[name="description"]')?.content || '';
-  const applyLanguage = code => {
-    const dict=translations[code]||{};
-    textNodes.forEach(n=>{const base=originalText.get(n);const trimmed=base.trim();if(dict[trimmed]){const start=base.indexOf(trimmed);n.nodeValue=base.slice(0,start)+dict[trimmed]+base.slice(start+trimmed.length);}else n.nodeValue=base;});
-    originalAttrs.forEach(item=>{
-      const d=dict;
-      if(item.placeholder!==null) item.el.setAttribute('placeholder',d[item.placeholder]||item.placeholder);
-      if(item.title!==null) item.el.setAttribute('title',d[item.title]||item.title);
-      if(item.aria!==null) item.el.setAttribute('aria-label',d[item.aria]||item.aria);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    originalText.set(node, node.nodeValue);
+    textNodes.push(node);
+  }
+
+  const originalAttrs = [];
+  document.querySelectorAll('[placeholder], [title], [aria-label], [alt], input[value], button[value]').forEach(el => {
+    originalAttrs.push({
+      el,
+      values: ['placeholder','title','aria-label','alt','value'].reduce((out,key) => {
+        if (el.hasAttribute(key)) out[key] = el.getAttribute(key);
+        return out;
+      }, {})
     });
-    document.title = dict[originalTitle] || (code==='fr' ? originalTitle : 'Direct’EC — '+({en:'PC gaming on Android',es:'Juegos de PC en Android',de:'PC-Spiele auf Android',it:'Giochi PC su Android',pt:'Jogos de PC no Android',nl:'PC-games op Android',pl:'Gry PC na Androidzie',tr:'Android’da PC oyunları',ru:'Игры для ПК на Android',ja:'AndroidでPCゲーム',zh:'在 Android 上玩 PC 游戏',ko:'Android에서 PC 게임',ar:'ألعاب الكمبيوتر على Android'}[code]||''));
-    const description=document.querySelector('meta[name="description"]');
-    if(description) description.content = dict[originalDescription] || originalDescription;
-    document.documentElement.lang=code;document.documentElement.dir=(code==='ar'?'rtl':'ltr');
-    currentFlag.textContent=languages[code].flag;currentLang.textContent=languages[code].code;
-    langMenu.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===code)));
-    langTrigger.setAttribute('aria-label','Language: '+languages[code].code);
-    langMenu.classList.remove('open');langTrigger.setAttribute('aria-expanded','false');
-    try { localStorage.setItem('directec-language',code); } catch(e) {}
+  });
+  const originalTitle = document.title;
+  const originalDescription = document.querySelector('meta[name="description"]')?.content || '';
+  const translationCache = new Map();
+  let languageRequest = 0;
+
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  const translateOne = async (source, target) => {
+    const key = target + '|' + source;
+    if (translationCache.has(key)) return translationCache.get(key);
+    const targetCode = target === 'zh' ? 'zh-CN' : target;
+    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl=' +
+      encodeURIComponent(targetCode) + '&dt=t&q=' + encodeURIComponent(source);
+    let lastError;
+    // Retry transient network/rate-limit failures instead of silently leaving page text in French.
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        let response;
+        try {
+          response = await fetch(url, {method:'GET', mode:'cors', cache:'no-store', signal:controller.signal});
+        } finally {
+          clearTimeout(timeout);
+        }
+        if (!response.ok) throw new Error('Translation service returned ' + response.status);
+        const data = await response.json();
+        const result = (data[0] || []).map(part => part[0] || '').join('');
+        if (!result.trim()) throw new Error('Empty translation');
+        translationCache.set(key, result);
+        return result;
+      } catch (error) {
+        lastError = error;
+        if (attempt < 3) await wait(450 * (attempt + 1));
+      }
+    }
+    throw lastError || new Error('Translation failed');
   };
-  langTrigger.addEventListener('click',()=>{const open=!langMenu.classList.contains('open');langMenu.classList.toggle('open',open);langTrigger.setAttribute('aria-expanded',String(open));});
-  langMenu.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
-  try { const saved=localStorage.getItem('directec-language'); if(saved && languages[saved]) applyLanguage(saved); } catch(e) {}
-  document.addEventListener('click',e=>{if(!langWrap.contains(e.target)){langMenu.classList.remove('open');langTrigger.setAttribute('aria-expanded','false');}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){langMenu.classList.remove('open');langTrigger.setAttribute('aria-expanded','false');}});
+
+  const translateAll = async (sources, target, requestId) => {
+    const unique = [...new Set(sources.map(value => value.trim()).filter(Boolean))];
+    const output = new Map();
+    const dict = translations[target] || {};
+    const pending = [];
+    unique.forEach(source => {
+      const key = target + '|' + source;
+      if (dict[source]) output.set(source, dict[source]);
+      else if (translationCache.has(key)) output.set(source, translationCache.get(key));
+      else pending.push(source);
+    });
+
+    // Keep requests deliberately small and paced: large bursts can be throttled,
+    // which was the reason some long sections remained in their original language.
+    const concurrency = 2;
+    for (let i = 0; i < pending.length; i += concurrency) {
+      if (requestId !== languageRequest) return output;
+      const batch = pending.slice(i, i + concurrency);
+      const results = await Promise.all(batch.map(async source => {
+        try { return [source, await translateOne(source, target)]; }
+        catch (error) {
+          console.warn('Direct’EC: translation unavailable for one text node.', error);
+          return [source, dict[source] || source];
+        }
+      }));
+      results.forEach(([source, translated]) => output.set(source, translated));
+      if (i + concurrency < pending.length) await wait(120);
+    }
+    return output;
+  };
+
+  const applyLanguage = async code => {
+    code = languages[code] ? code : 'fr';
+    const requestId = ++languageRequest;
+    const dict = translations[code] || {};
+    langTrigger?.setAttribute('aria-busy', code === 'fr' ? 'false' : 'true');
+    const activeTextNodes = textNodes.filter(node => node.isConnected);
+    const entries = activeTextNodes.map(node => ({node, base: originalText.get(node) || node.nodeValue}));
+    const attrEntries = [];
+    originalAttrs.forEach(item => Object.entries(item.values).forEach(([key, value]) => {
+      if (value && value.trim()) attrEntries.push({item, key, base:value});
+    }));
+
+    if (code === 'fr') {
+      entries.forEach(({node,base}) => { node.nodeValue = base; });
+      attrEntries.forEach(({item,key,base}) => item.el.setAttribute(key, base));
+      document.title = originalTitle;
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.content = originalDescription;
+    } else {
+      const allSources = [...entries.map(entry => entry.base.trim()), ...attrEntries.map(entry => entry.base)];
+      const translated = await translateAll(allSources, code, requestId);
+      if (requestId !== languageRequest) return;
+      entries.forEach(({node,base}) => {
+        const trimmed = base.trim();
+        const value = dict[trimmed] || translated.get(trimmed) || trimmed;
+        const offset = base.indexOf(trimmed);
+        node.nodeValue = base.slice(0,offset) + value + base.slice(offset + trimmed.length);
+      });
+      attrEntries.forEach(({item,key,base}) => {
+        item.el.setAttribute(key, dict[base] || translated.get(base) || base);
+      });
+      const titleSource = originalTitle;
+      document.title = dict[titleSource] || translated.get(titleSource) || 'Direct’EC';
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.content = dict[originalDescription] || translated.get(originalDescription) || originalDescription;
+    }
+
+    if (requestId !== languageRequest) return;
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    currentFlag.textContent = languages[code].flag;
+    currentLang.textContent = languages[code].code;
+    langMenu.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-checked', String(button.dataset.lang === code)));
+    langTrigger.setAttribute('aria-label', 'Language: ' + languages[code].code);
+    langMenu.classList.remove('open');
+    langTrigger.setAttribute('aria-expanded','false');
+    langTrigger.setAttribute('aria-busy','false');
+    try { localStorage.setItem('directec-language', code); } catch (error) {}
+  };
+  // Language selector: delegated events keep the menu reliable across browsers.
+  const closeLanguageMenu = () => {
+    if (!langMenu || !langTrigger) return;
+    langMenu.classList.remove('open');
+    langTrigger.setAttribute('aria-expanded', 'false');
+  };
+  if (langWrap && langTrigger && langMenu && currentFlag && currentLang) {
+    langTrigger.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const open = !langMenu.classList.contains('open');
+      langMenu.classList.toggle('open', open);
+      langTrigger.setAttribute('aria-expanded', String(open));
+    });
+
+    langMenu.addEventListener('click', event => {
+      const option = event.target.closest('[data-lang]');
+      if (!option || !langMenu.contains(option)) return;
+      event.preventDefault();
+      const code = option.getAttribute('data-lang');
+      if (languages[code]) applyLanguage(code);
+    });
+
+    try {
+      const saved = localStorage.getItem('directec-language');
+      if (saved && languages[saved]) applyLanguage(saved);
+    } catch (error) { /* Storage may be disabled; language switching still works. */ }
+
+    document.addEventListener('click', event => {
+      if (!langWrap.contains(event.target)) closeLanguageMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeLanguageMenu();
+    });
+  } else {
+    console.error('Direct’EC: language selector elements are missing.');
+  }
 
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
