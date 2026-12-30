@@ -110,8 +110,13 @@ h3{margin:0 0 8px;font-size:16px}.card p,.panel p{color:#aeb8c3;font-size:13px;m
 .visual .device{animation:device-float-soft 10s ease-in-out infinite!important;transform-origin:50% 50%;will-change:transform;}
 @keyframes device-float-soft{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(3.35deg) translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.visual .device{animation:none!important;transform:rotate(3deg)!important;}}
-/* Keep the two floating labels still to avoid text jitter. */
-.visual .float,.visual .float.one,.visual .float.two{animation:none!important;translate:0 0!important;transform:none!important;will-change:auto!important;}
+/* Gentle independent motion for the two floating labels. */
+.visual .float.one{animation:label-float-one 8s ease-in-out infinite!important;will-change:transform;}
+.visual .float.two{animation:label-float-two 9s ease-in-out infinite!important;will-change:transform;}
+@keyframes label-float-one{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes label-float-two{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.visual .float.one,.visual .float.two{animation:none!important;transform:none!important;}}
+
 </style>
 </head>
 <body>
