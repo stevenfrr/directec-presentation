@@ -111,6 +111,11 @@ h3{margin:0 0 8px;font-size:16px}.card p,.panel p{color:#aeb8c3;font-size:13px;m
 
 /* Keep the two floating labels stable; prevent text shimmer/jitter. */
 .visual .float,.visual .float.one,.visual .float.two{animation:none!important;translate:0 0!important;transform:none!important;will-change:auto!important;}
+
+/* Very gentle phone float: visible motion without shaking. */
+.visual .device{animation:device-float-soft 16s ease-in-out infinite!important;transform-origin:50% 50%;will-change:transform;}
+@keyframes device-float-soft{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(3.2deg) translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.visual .device{animation:none!important;transform:rotate(3deg)!important;}}
 </style>
 </head>
 <body>
